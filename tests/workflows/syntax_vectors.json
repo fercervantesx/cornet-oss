@@ -1,0 +1,323 @@
+{
+ "parse": [
+  {
+   "name": "outlook then send",
+   "stored": "Open @[app:com.microsoft.Outlook|Outlook], list today's meetings #[send-to-app]",
+   "display": "Open @Outlook, list today's meetings #send-to-app",
+   "prompt": "Open Outlook, list today's meetings",
+   "apps": [
+    "com.microsoft.Outlook"
+   ],
+   "connectors": [],
+   "web": false,
+   "screen": true,
+   "outputs": [
+    "send-to-app"
+   ],
+   "errors": []
+  },
+  {
+   "name": "connector with two actions",
+   "stored": "@[connector:google_calendar|Google Calendar] today #[notify] #[copy]",
+   "display": "@Google Calendar today #notify #copy",
+   "prompt": "Google Calendar today",
+   "apps": [],
+   "connectors": [
+    "google_calendar"
+   ],
+   "web": false,
+   "screen": false,
+   "outputs": [
+    "notify",
+    "copy"
+   ],
+   "errors": []
+  },
+  {
+   "name": "bare at sign is plain",
+   "stored": "email me at a@b.com #[notify]",
+   "display": "email me at a@b.com #notify",
+   "prompt": "email me at a@b.com",
+   "apps": [],
+   "connectors": [],
+   "web": false,
+   "screen": false,
+   "outputs": [
+    "notify"
+   ],
+   "errors": []
+  },
+  {
+   "name": "bare hash is plain",
+   "stored": "use #hashtag here #[notify]",
+   "display": "use #hashtag here #notify",
+   "prompt": "use #hashtag here",
+   "apps": [],
+   "connectors": [],
+   "web": false,
+   "screen": false,
+   "outputs": [
+    "notify"
+   ],
+   "errors": []
+  },
+  {
+   "name": "escaped start is literal",
+   "stored": "\\@[app:x|y] literal #[notify]",
+   "display": "@[app:x|y] literal #notify",
+   "prompt": "@[app:x|y] literal",
+   "apps": [],
+   "connectors": [],
+   "web": false,
+   "screen": false,
+   "outputs": [
+    "notify"
+   ],
+   "errors": []
+  },
+  {
+   "name": "encoded label",
+   "stored": "@[app:com.a|A%5DB] go #[notify]",
+   "display": "@A]B go #notify",
+   "prompt": "AB go",
+   "apps": [
+    "com.a"
+   ],
+   "connectors": [],
+   "web": false,
+   "screen": true,
+   "outputs": [
+    "notify"
+   ],
+   "errors": []
+  },
+  {
+   "name": "email is not available yet",
+   "stored": "send it #[email:ana%40work.com]",
+   "display": "send it #email(ana@work.com)",
+   "prompt": "send it",
+   "apps": [],
+   "connectors": [],
+   "web": false,
+   "screen": false,
+   "outputs": [
+    "email"
+   ],
+   "errors": [
+    "unavailable_in_v1"
+   ]
+  },
+  {
+   "name": "action that needs a value",
+   "stored": "tell me #[email]",
+   "display": "tell me #email",
+   "prompt": "tell me",
+   "apps": [],
+   "connectors": [],
+   "web": false,
+   "screen": false,
+   "outputs": [
+    "email"
+   ],
+   "errors": [
+    "unavailable_in_v1"
+   ]
+  },
+  {
+   "name": "unknown action",
+   "stored": "go #[launch-rockets] now",
+   "display": "go #launch-rockets now",
+   "prompt": "go now",
+   "apps": [],
+   "connectors": [],
+   "web": false,
+   "screen": false,
+   "outputs": [
+    "launch-rockets"
+   ],
+   "errors": [
+    "unknown_action"
+   ]
+  },
+  {
+   "name": "unterminated tag is plain text and an error",
+   "stored": "open @[app:com.a|A and go #[notify]",
+   "display": "open @[app:com.a|A and go #notify",
+   "prompt": "open @[app:com.a|A and go",
+   "apps": [],
+   "connectors": [],
+   "web": false,
+   "screen": false,
+   "outputs": [
+    "notify"
+   ],
+   "errors": [
+    "malformed_tag"
+   ]
+  },
+  {
+   "name": "duplicate action runs once",
+   "stored": "go #[copy] then more #[copy]",
+   "display": "go #copy then more #copy",
+   "prompt": "go then more",
+   "apps": [],
+   "connectors": [],
+   "web": false,
+   "screen": false,
+   "outputs": [
+    "copy"
+   ],
+   "errors": [],
+   "warnings": [
+    "duplicate_action"
+   ]
+  },
+  {
+   "name": "only a tag",
+   "stored": "#[notify]",
+   "display": "#notify",
+   "prompt": "",
+   "apps": [],
+   "connectors": [],
+   "web": false,
+   "screen": false,
+   "outputs": [
+    "notify"
+   ],
+   "errors": [
+    "no_instructions"
+   ]
+  },
+  {
+   "name": "same app twice",
+   "stored": "@[app:com.a|A] and @[app:com.a|A] #[notify]",
+   "display": "@A and @A #notify",
+   "prompt": "A and A",
+   "apps": [
+    "com.a"
+   ],
+   "connectors": [],
+   "web": false,
+   "screen": true,
+   "outputs": [
+    "notify"
+   ],
+   "errors": []
+  },
+  {
+   "name": "web only",
+   "stored": "@[web:web|Web] find the weather #[speak]",
+   "display": "@Web find the weather #speak",
+   "prompt": "Web find the weather",
+   "apps": [],
+   "connectors": [],
+   "web": true,
+   "screen": false,
+   "outputs": [
+    "speak"
+   ],
+   "errors": []
+  },
+  {
+   "name": "non-ascii label",
+   "stored": "Abre @[app:com.apple.iCal|Calendario] y #[notify]",
+   "display": "Abre @Calendario y #notify",
+   "prompt": "Abre Calendario y",
+   "apps": [
+    "com.apple.iCal"
+   ],
+   "connectors": [],
+   "web": false,
+   "screen": true,
+   "outputs": [
+    "notify"
+   ],
+   "errors": []
+  },
+  {
+   "name": "no action is only a warning",
+   "stored": "look at the weather",
+   "display": "look at the weather",
+   "prompt": "look at the weather",
+   "apps": [],
+   "connectors": [],
+   "web": false,
+   "screen": false,
+   "outputs": [],
+   "errors": [],
+   "warnings": [
+    "no_actions"
+   ]
+  }
+ ],
+ "edit": [
+  {
+   "name": "a backspace inside a token takes the whole token",
+   "stored": "Open @[app:com.a|Outlook] now #[notify]",
+   "select": [
+    8,
+    9
+   ],
+   "replacement": "",
+   "range": [
+    5,
+    13
+   ]
+  },
+  {
+   "name": "typing inside a token is refused",
+   "stored": "Open @[app:com.a|Outlook] now #[notify]",
+   "select": [
+    7,
+    7
+   ],
+   "replacement": "x",
+   "range": null
+  },
+  {
+   "name": "typing at the edge of a token is allowed",
+   "stored": "Open @[app:com.a|Outlook] now #[notify]",
+   "select": [
+    13,
+    13
+   ],
+   "replacement": "!",
+   "range": [
+    13,
+    13
+   ]
+  },
+  {
+   "name": "a selection that crosses a token grows to include it",
+   "stored": "Open @[app:com.a|Outlook] now #[notify]",
+   "select": [
+    2,
+    9
+   ],
+   "replacement": "",
+   "range": [
+    2,
+    13
+   ]
+  },
+  {
+   "name": "offsets count UTF-16 units (an emoji is two)",
+   "stored": "😀 @[app:com.a|Outlook] #[notify]",
+   "select": [
+    5,
+    5
+   ],
+   "replacement": "",
+   "range": [
+    3,
+    11
+   ]
+  }
+ ],
+ "paste": [
+  {
+   "in": "x @[app:a|b] #[copy]",
+   "out": "x \\@[app:a|b] \\#[copy]"
+  }
+ ]
+}

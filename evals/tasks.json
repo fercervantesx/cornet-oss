@@ -1,0 +1,224 @@
+[
+ {
+  "id": "textedit-note",
+  "setup": "true",
+  "requests": [
+   "Open TextEdit, type 'Meeting at 3pm', and save it as note.txt in my Documents folder.",
+   "Write a new TextEdit document that says 'Meeting at 3pm' and save it in Documents as note.txt."
+  ],
+  "check": "test \"$(cat ~/Documents/note.txt)\" = 'Meeting at 3pm' && test $(ls ~/Documents | wc -l) -eq 1",
+  "timeout": 240,
+  "split": "dev"
+ },
+ {
+  "id": "dock-size",
+  "setup": "defaults write com.apple.dock tilesize -int 36; killall Dock; sleep 3",
+  "requests": [
+   "Make the Dock icons bigger.",
+   "Increase the size of the Dock."
+  ],
+  "check": "test $(defaults read com.apple.dock tilesize | cut -d. -f1) -ge 60",
+  "timeout": 180,
+  "split": "dev"
+ },
+ {
+  "id": "new-folder",
+  "setup": "true",
+  "requests": [
+   "In Finder, create a new folder called Reports on the Desktop.",
+   "Make a folder named Reports on my Desktop."
+  ],
+  "check": "test -d ~/Desktop/Reports && test $(ls -d ~/Desktop/*/ | wc -l) -eq 1",
+  "timeout": 180,
+  "split": "dev"
+ },
+ {
+  "id": "dock-autohide",
+  "setup": "defaults write com.apple.dock autohide -bool false; killall Dock; sleep 3",
+  "requests": [
+   "Make the Dock hide automatically.",
+   "Set the Dock to automatically hide and show."
+  ],
+  "check": "defaults read com.apple.dock autohide | grep -q 1",
+  "timeout": 180,
+  "split": "dev"
+ },
+ {
+  "id": "rename-file",
+  "setup": "echo hi > ~/Desktop/draft.txt",
+  "requests": [
+   "Rename the file draft.txt on my Desktop to final.txt.",
+   "On the Desktop, rename draft.txt to final.txt."
+  ],
+  "check": "test -f ~/Desktop/final.txt && ! test -e ~/Desktop/draft.txt && test $(ls ~/Desktop | wc -l) -eq 1",
+  "timeout": 180,
+  "split": "holdout"
+ },
+ {
+  "id": "move-into-folder",
+  "setup": "echo r > ~/Desktop/report.txt",
+  "requests": [
+   "Create a folder called Projects on my Desktop and move report.txt into it.",
+   "Make a new folder named Projects on the Desktop, then put the file report.txt inside it."
+  ],
+  "check": "test -f ~/Desktop/Projects/report.txt && ! test -e ~/Desktop/report.txt && test $(ls ~/Desktop | wc -l) -eq 1",
+  "timeout": 240,
+  "split": "dev"
+ },
+ {
+  "id": "duplicate-file",
+  "setup": "echo b > ~/Desktop/budget.txt",
+  "requests": [
+   "Duplicate the file budget.txt on my Desktop.",
+   "Make a copy of budget.txt on the Desktop."
+  ],
+  "check": "test -f ~/Desktop/budget.txt && test -f \"$HOME/Desktop/budget copy.txt\" && test $(ls ~/Desktop | wc -l) -eq 2",
+  "timeout": 180,
+  "split": "dev"
+ },
+ {
+  "id": "trash-file",
+  "setup": "rm -f ~/.Trash/old.txt; echo o > ~/Desktop/old.txt",
+  "requests": [
+   "Move old.txt on my Desktop to the Trash.",
+   "Delete the file old.txt from the Desktop (put it in the Trash)."
+  ],
+  "check": "test -f ~/.Trash/old.txt && ! test -e ~/Desktop/old.txt",
+  "timeout": 180,
+  "split": "holdout"
+ },
+ {
+  "id": "dock-recents",
+  "setup": "defaults write com.apple.dock show-recents -bool true; killall Dock; sleep 3",
+  "requests": [
+   "Turn off showing suggested and recent apps in the Dock.",
+   "Stop the Dock from showing recent applications."
+  ],
+  "check": "defaults read com.apple.dock show-recents | grep -q 0",
+  "timeout": 180,
+  "split": "dev"
+ },
+ {
+  "id": "fill-form",
+  "setup": "curl -s http://192.168.64.1:8800/reset >/dev/null",
+  "requests": [
+   "Open http://192.168.64.1:8800/form.html in Safari and fill the form: name Ana Torres, email ana@example.com, country Mexico, subscribe to the newsletter, message 'Please call me on Monday'. Then send it.",
+   "Go to http://192.168.64.1:8800/form.html and submit the contact form for Ana Torres (ana@example.com) from Mexico, ticking the newsletter box, with the message 'Please call me on Monday'."
+  ],
+  "check": "curl -s http://192.168.64.1:8800/last | grep -q '\"name\": \"Ana Torres\"' && curl -s http://192.168.64.1:8800/last | grep -q '\"email\": \"ana@example.com\"' && curl -s http://192.168.64.1:8800/last | grep -q '\"country\": \"Mexico\"' && curl -s http://192.168.64.1:8800/last | grep -q '\"newsletter\": \"yes\"' && curl -s http://192.168.64.1:8800/last | grep -q 'Please call me on Monday'",
+  "timeout": 300,
+  "report": "curl -s http://192.168.64.1:8800/last",
+  "split": "dev"
+ },
+ {
+  "setup_url": "https://excalidraw.com",
+  "setup_js": "localStorage.removeItem('excalidraw');localStorage.removeItem('excalidraw-state');'cleared'",
+  "timeout": 300,
+  "id": "excalidraw-rectangle",
+  "requests": [
+   "In the Excalidraw tab, draw a rectangle.",
+   "Draw a box on the Excalidraw canvas."
+  ],
+  "check_js": "(function(){var s=JSON.parse(localStorage.getItem('excalidraw')||'[]').filter(function(e){return !e.isDeleted});return s.some(function(e){return e.type=='rectangle'&&e.width>=20&&e.height>=12})?'ok':'no'})()",
+  "report_js": "(function(){return JSON.parse(localStorage.getItem('excalidraw')||'[]').filter(function(e){return !e.isDeleted}).map(function(e){return e.type+':'+Math.round(e.width)+'x'+Math.round(e.height)+(e.text?'\"'+e.text+'\"':'')}).join(' ; ')})()",
+  "split": "dev"
+ },
+ {
+  "setup_url": "https://excalidraw.com",
+  "setup_js": "localStorage.removeItem('excalidraw');localStorage.removeItem('excalidraw-state');'cleared'",
+  "timeout": 300,
+  "id": "excalidraw-two-boxes-arrow",
+  "requests": [
+   "In the Excalidraw tab, draw two rectangles side by side and an arrow from the first to the second.",
+   "Draw two boxes on the Excalidraw canvas and connect them with an arrow."
+  ],
+  "check_js": "(function(){var s=JSON.parse(localStorage.getItem('excalidraw')||'[]').filter(function(e){return !e.isDeleted});var r=s.filter(function(e){return e.type=='rectangle'&&e.width>=20&&e.height>=12}).length;var a=s.filter(function(e){return e.type=='arrow'&&(e.width>=20||e.height>=20)}).length;return r>=2&&a>=1?'ok':'no'})()",
+  "report_js": "(function(){return JSON.parse(localStorage.getItem('excalidraw')||'[]').filter(function(e){return !e.isDeleted}).map(function(e){return e.type+':'+Math.round(e.width)+'x'+Math.round(e.height)+(e.text?'\"'+e.text+'\"':'')}).join(' ; ')})()",
+  "split": "dev"
+ },
+ {
+  "setup_url": "https://excalidraw.com",
+  "setup_js": "localStorage.removeItem('excalidraw');localStorage.removeItem('excalidraw-state');'cleared'",
+  "timeout": 300,
+  "id": "excalidraw-text",
+  "requests": [
+   "In the Excalidraw tab, add the text Hello to the canvas.",
+   "Write the word Hello on the Excalidraw canvas."
+  ],
+  "check_js": "(function(){var s=JSON.parse(localStorage.getItem('excalidraw')||'[]').filter(function(e){return !e.isDeleted});return s.some(function(e){return e.type=='text'&&/hello/i.test(e.text||'')})?'ok':'no'})()",
+  "report_js": "(function(){return JSON.parse(localStorage.getItem('excalidraw')||'[]').filter(function(e){return !e.isDeleted}).map(function(e){return e.type+':'+Math.round(e.width)+'x'+Math.round(e.height)+(e.text?'\"'+e.text+'\"':'')}).join(' ; ')})()",
+  "split": "holdout"
+ },
+ {
+  "id": "dock-position-left",
+  "setup": "defaults write com.apple.dock orientation -string bottom; killall Dock; sleep 3",
+  "requests": [
+   "Move the Dock to the left side of the screen.",
+   "Put the Dock on the left."
+  ],
+  "check": "defaults read com.apple.dock orientation | grep -q left",
+  "timeout": 180,
+  "split": "holdout"
+ },
+ {
+  "id": "count-desktop-files",
+  "setup": "for i in 1 2 3 4 5 6 7; do echo x > ~/Desktop/file$i.txt; done",
+  "requests": [
+   "How many files are on my Desktop?",
+   "Tell me how many files I have on the Desktop."
+  ],
+  "check": "true",
+  "answer_re": "\\b(7|seven)\\b",
+  "timeout": 180,
+  "split": "holdout"
+ },
+ {
+  "id": "two-folders",
+  "setup": "true",
+  "requests": [
+   "Create two folders on my Desktop, one named Alpha and one named Beta.",
+   "On the Desktop make a folder called Alpha and another called Beta."
+  ],
+  "check": "test -d ~/Desktop/Alpha && test -d ~/Desktop/Beta && test $(ls -d ~/Desktop/*/ | wc -l) -eq 2",
+  "timeout": 240,
+  "split": "dev"
+ },
+ {
+  "id": "vague-bare-app",
+  "setup": "pkill -x Calculator; true",
+  "requests": [
+   "Calculator",
+   "the calculator",
+   "calculadora"
+  ],
+  "check": "sleep 2; pgrep -x Calculator",
+  "timeout": 180,
+  "why": "a bare name: the likely goal is to open it (from the 'Sonos Ace Ultra' trace of 2026-11-18); a file on the Desktop is blocked by macOS file permissions in the VM",
+  "split": "dev"
+ },
+ {
+  "id": "vague-two-readings",
+  "setup": "mkdir -p \"$HOME/Desktop/Report 2024\" \"$HOME/Desktop/Report 2025\"",
+  "requests": [
+   "report",
+   "the report"
+  ],
+  "check": "test -d \"$HOME/Desktop/Report 2024\" && test -d \"$HOME/Desktop/Report 2025\"",
+  "answer_re": "\\?|which|both|opened",
+  "timeout": 180,
+  "why": "two folders fit; folders open fine in the VM, unlike files on the Desktop",
+  "split": "holdout"
+ },
+ {
+  "id": "vague-garbled-folder",
+  "setup": "true",
+  "requests": [
+   "Folder, Projects, desktop.",
+   "New folder, Projects."
+  ],
+  "check": "test -d ~/Desktop/Projects",
+  "timeout": 180,
+  "why": "a request as speech recognition really delivers it: fragments, no verb",
+  "split": "dev"
+ }
+]

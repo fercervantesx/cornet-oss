@@ -1,0 +1,9 @@
+# Text ablation: outcome
+
+Pre-registered in `PREREGISTRATION.md`, scored in `RESULTS.md`. 24 fresh isolated sessions (4 text sets x 2 tasks x 3 replicates), a blinded judge, hidden probes, the repository suite on an idle machine.
+
+**Result.** Medians: C (a 947-byte root file) 94.4, B (domain notes) 93.9, A (all pruned notes) 92.7, O (the original 2.5 MB of text) 94.9. No larger set beat the next smaller by 2.0, so the rule keeps C. Nothing under `docs/dev/` was opened in the 18 sessions that had it; the original `docs/dev/architecture.md` was opened in 2 of 6 O sessions and made no measurable difference. `docs/dev/` was deleted; the few judgment notes worth keeping went into module docstrings next to the code they explain.
+
+**Limits, honestly.** Two tasks, both easy (every session solved them in about 3 minutes for about $0.14), so scores are crowded near the top and the experiment could not detect a benefit on harder, cross-cutting work. The judge scored 16 to 19 out of 20 on every diff. Two stress probes ("... please" after a command, "pause every workflow") failed in all 12 sessions of one task, in every condition: a product gap in the voice parsers, not a text effect. The scope rule penalised an edit to `agent/activity.py` (where each tool's progress line lives) in 3 sessions; that file belongs in the allowed paths. The first suite measure ran beside live sessions and two sessions failed on screen-reading tests; it was re-measured serially on an idle machine and all 24 pass (deviation recorded). The built artifact is the source tree run through the probes and the suite, not a `.app`.
+
+**Recurring failure modes turned into checks, not prose.** A tool or text change that moves model-facing text must update `tests/model_text.json` (every session did it, because the failing test says how). `PROTOCOL.md` must match the parser and the event specs. A document pointer must resolve. See `tests/test_repo_rules.py`.

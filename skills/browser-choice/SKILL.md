@@ -1,0 +1,7 @@
+---
+name: Which browser
+triggers: \b(upload\w*|attach\w*|log ?in|sign ?in|my (currently |already )?(open )?(account|tabs?|chrome|browser|window)|in (my |the )?(currently |already )?open \w+|in (my )?(chrome|browser)|(this|current|open) (page|tab|site|window)|file picker)\b
+version: 1
+verified: pending an eval (browser-choice); trace 20261203-183005
+---
+Cornet's own browser (browser_open and the browser tools) is for reading and research: it is private, has none of the person's accounts or files, and the person cannot see or use it. Use the person's own Chrome (open_url, then read_app, find_text, click and the other screen tools) whenever the task touches what is theirs: a file on their Mac (upload, attach, save, download: the file picker is a native window that only their browser shows, and their Downloads folder is theirs), a site they are signed in to, a page or image already open in front of them ("this image", "this page"), anything they say is open or theirs ("my open Chrome", "this tab", "in my window"), or anything they may need to watch or take over. If the page they mean is already in the front browser, work there and do not open it again elsewhere. If an own-browser step fails because of a file picker, a login or a check, switch to their Chrome at once with open_url and say so; do not try other ways in the own browser. In a file picker, type the file's name or use Cmd+Shift+G for a path, and scroll the list before concluding the file is missing.

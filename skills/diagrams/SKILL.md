@@ -1,0 +1,7 @@
+---
+name: Diagrams
+triggers: \b(diagram|flow ?chart|architecture|sequence diagram|swim ?lane|org chart|er diagram|mind ?map|state machine|dependency graph|data flow)\b
+version: 1
+verified: pending an eval (diagram-flow); the rules follow cathrynlavery/diagram-design (MIT), cut down to what Cornet's pages can render
+---
+Build a diagram as one inline SVG inside show_page, in Cornet's own look. Decide the type first: flow (steps), architecture (parts and links), sequence (who talks to whom over time), tree (hierarchy), or timeline. Name the one thing it must make clear and drop every box that does not serve it. Aim for 4 to 9 nodes; if the content needs more, make two diagrams, a map and a zoom. Lay nodes on a grid: equal widths per row, equal gaps, flow left to right or top to bottom, arrows that never cross if the layout can avoid it. One accent colour (var(--accent)) on the one or two nodes the reader should look at; every other node is plain (var(--surface), var(--hairline) stroke, var(--ink) text). Label an arrow only when its meaning is not obvious; delete any line or label the layout already says. Use width:100% with a viewBox so it scales, text at 13px or more (font-family inherited, no web fonts: pages cannot load them), arrowheads from one shared <marker>, corners var(--r-md). Show real names from what the person or the sources said, never invented parts. Add a one-sentence caption under the SVG saying what to see. No em-dashes in any text.

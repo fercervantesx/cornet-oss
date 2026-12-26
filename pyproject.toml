@@ -1,0 +1,112 @@
+[project]
+name = "cornet"
+version = "0.1.0"
+description = "Screen-aware assistant: explain, point, or act on the screen"
+requires-python = ">=3.11"
+dependencies = [
+    "cua-driver>=0.58", # background clicks, loaded in this process (tools/cua_input.py); MIT. Its bundled cua-driver executable is dropped from the app by build.sh
+    "ddgs>=9.16.1",
+    "vtracer>=1.0.0", # the agent's sandboxed Python turns pictures into SVG with it (tools/pyworker.py); MIT or Apache-2.0
+    "faster-whisper>=1.2.1",
+    "sherpa-onnx>=2.0", # Parakeet speech model chosen in the first-run guide / Settings > Hearing (speech_models.py)
+    "moonshine-voice>=0.1.6", # live commands: streaming speech recognition (live.py, loop/recording.py record_moonshine)
+    "mss",
+    "pillow",
+    "pyobjc-core>=12.2.2",
+    "pyobjc-framework-cocoa>=12.2.2",
+    "pyobjc-framework-usernotifications>=12.2.2", # macOS notifications for workflow results (app/notify.py)
+    "pyobjc-framework-quartz>=12.2.2",
+    "pyobjc-framework-applicationservices>=12.2.2",
+    "pyobjc-framework-avfoundation>=12.2.2",
+    "hindsight-strands>=0.1.3", # the developer experiment: Hindsight as memory (agent/hindsight_memory.py)
+    "pyobjc-framework-servicemanagement>=12.2.2", # launch at login (login_item.py)
+    "pyobjc-framework-vision>=12.2.2", # find_text: OCR of the screenshot (ocr.py)
+    "pyobjc-framework-webkit>=12.2.2", # the page window (artifact_window.py)
+    "qrcode[pil]>=8.2",
+    "sounddevice>=0.5.6",
+    "strands-agents[gemini,anthropic]>=1.65.0",
+    "trafilatura>=2.3.1",
+    "websockets>=17.3",
+    "pyjwt[crypto]>=2.8", # the ChatGPT sign-in checks OpenAI's ID token (agent/chatgpt_auth.py); strands-agents already brings it in through mcp
+    "opentelemetry-exporter-otlp-proto-http>=1.30",
+    "misaki>=0.9",
+    "spacy>=3.8.18",
+    "en-core-web-sm",
+    "mlx-audio==0.6.7",
+    "mlx==0.32.4",
+]
+
+[project.scripts]
+cornet = "cornet.loop.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cornet"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/num2words.py" = "num2words.py"   # Misaki imports it by this top-level name (see the module)
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+# Lint only, no formatter: the code keeps its own layout (long lines, aligned comments). `ruff check` runs after every edit
+# Claude Code makes (.claude/settings.json) and in the tests (tests/test_package.py).
+[tool.ruff]
+target-version = "py311"
+src = ["src", "tests"]
+extend-exclude = ["graphify-out", "vendor", "build"]
+
+[tool.ruff.lint]
+select = [
+    "F",       # pyflakes: undefined names, unused imports and variables, wildcard imports, redefinitions
+    "E9",      # syntax errors
+    "PLE",     # pylint's errors
+    "TID252",  # relative imports: always `from cornet.x import y`
+    "B006",    # a mutable default argument
+    "B008",    # a call in a default argument
+    "E711", "E712", "E721", "E722", "W605",
+]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+# Findings that were in the code before the linter. They are left as they were, so behaviour does
+# not change; fix one and remove its line here. New code must not add more.
+[tool.ruff.lint.per-file-ignores]
+"evals/scenarios.py" = ["F841"]
+"scripts/live_checks/check_inject_live.py" = ["F401"]
+"src/cornet/agent/fastpath.py" = ["F401"]
+"src/cornet/agent/intent.py" = ["F401"]
+"src/cornet/agent/jev_check.py" = ["F401"]
+"src/cornet/agent/observe.py" = ["F541"]
+"src/cornet/agent/verify.py" = ["F401"]   # a lazy import in _text_only_check
+"src/cornet/app/notch.py" = ["F401"]
+"src/cornet/app/notice_card.py" = ["F401"]
+"src/cornet/app/pages/artifact_window.py" = ["F401"]
+"src/cornet/app/settings_window/tab_voice.py" = ["F402"]   # fill_voices' loop variable `popup`
+"src/cornet/loop/approvals.py" = ["F841"]
+"src/cornet/loop/listening.py" = ["F841"]
+"src/cornet/loop/remote_turns.py" = ["F841"]
+"src/cornet/loop/speaking.py" = ["F841"]
+"src/cornet/loop/voice_loop.py" = ["F841"]
+"src/cornet/tools/browser.py" = ["F541"]
+"src/cornet/voice/playback.py" = ["F401"]
+"src/cornet/voice/voice_engines.py" = ["F841"]
+"tests/app/test_windows.py" = ["F401"]
+"tests/test_errors.py" = ["PLE0643"]
+"tests/tools/test_spatial.py" = ["F401"]
+
+[tool.uv.sources]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pyflakes>=3.2.0",
+    "openai>=1.60",
+    "ruff>=0.17.6",
+]

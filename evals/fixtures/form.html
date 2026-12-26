@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Contact request</title>
+<style>body{font:16px -apple-system,sans-serif;max-width:480px;margin:40px auto}label{display:block;margin:14px 0 4px}input,select,textarea{width:100%;padding:8px;font-size:16px}button{margin-top:18px;padding:10px 18px;font-size:16px}</style></head>
+<body><h1>Contact request</h1>
+<form method="post" action="/submit">
+<label for="name">Full name</label><input id="name" name="name">
+<label for="email">Email</label><input id="email" name="email" type="email">
+<label for="country">Country</label><select id="country" name="country"><option value="">Choose…</option><option>Argentina</option><option>Mexico</option><option>Spain</option><option>United States</option></select>
+<label><input type="checkbox" name="newsletter" value="yes" style="width:auto"> Subscribe to the newsletter</label>
+<label for="msg">Message</label><textarea id="msg" name="message" rows="3"></textarea>
+<button type="submit">Send request</button></form></body></html>

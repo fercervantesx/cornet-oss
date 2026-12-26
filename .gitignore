@@ -1,0 +1,39 @@
+.venv/
+__pycache__/
+build/
+*.pyc
+.DS_Store
+
+# third-party binaries fetched by scripts/fetch_agent_desktop.sh
+vendor/
+
+# build and release output
+dist/
+*.dmg
+*.dmg.sha256
+
+# local-only data and secrets: never commit these
+*.log
+.env
+.env.*
+*.p12
+*.p8
+*.pem
+*.mobileprovision
+*.provisionprofile
+relay-dev.json
+sparkle_private*
+.pytest_cache/
+
+# large model files are downloaded on first run, not stored in git (see scripts/purge_models_from_history.md)
+models/
+evals/last.json
+
+# Claude Code: this repo shares CLAUDE.md and .claude/settings.json (the lint hook), even where a global gitignore
+# leaves them out; everything else in .claude/ (personal settings, agent worktrees) stays local.
+!CLAUDE.md
+!.claude/
+.claude/*
+!.claude/settings.json
+# graphify output is local to each checkout
+graphify-out/

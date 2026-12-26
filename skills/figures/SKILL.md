@@ -1,0 +1,7 @@
+---
+name: Explainer figures
+triggers: \b(isometric|interactive (figure|illustration|explainer)|illustrate how|visuali[sz]e how|show me how .{1,40} works|explain .{1,40} with (a )?(figure|model|object))\b
+version: 1
+verified: pending an eval (explainer-figure); the craft rules follow wheresryan22/anatomy (MIT), cut down to what one show_page can hold
+---
+To explain how something works, invent one physical object whose working is the idea (a pin-tumbler lock for a cache key, a valve for a rate limiter) and build it as inline SVG in show_page, after the page skill's own steps. Draw it isometric: one fixed angle, one light from the top left, every solid with a top, a left and a right face in three tones of one hue plus a thin outline, painted back to front so nothing in front is hidden by something behind. Make it from many small exact parts (rails, screws, springs, a dial with a needle) but at most about 40 solids, each named in a comment. Put it in a framed card: a title, one line saying what to hover or press, and a live readout of the number or state the object computes, which changes as the person uses it. Motion is calm and eased, driven by the pointer and the arrow keys, and stands still under prefers-reduced-motion. Use the page's colour variables, one accent on the one part the idea turns on, and no web fonts or external files. After the page opens, call look once and check the joints for parts that pass through each other or float, and fix them. Show real numbers and names from what you read, never invented ones. No em-dashes.

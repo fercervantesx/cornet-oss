@@ -1,0 +1,15 @@
+# One profile per model, for the command-line tools (scenarios.py, cornet.py --model). The app itself takes its model from
+# Settings. coord_space is how the model reports positions:
+#   norm1000 = 0-1000 across the image; abs_resized = pixels of the image it was sent; norm1 = 0-1 fractions
+# model_id is a local_model.CATALOG id: the model must be downloaded first (Settings > Model).
+[small-local]
+provider = "local"
+model_id = "gemma-4-e4b"
+coord_space = "norm1000"
+max_edge = 1568
+
+[gemma-local]
+provider = "local"
+model_id = "gemma-4-12b"
+coord_space = "norm1000"
+max_edge = 1568
