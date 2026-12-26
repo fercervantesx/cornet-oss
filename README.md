@@ -1,6 +1,10 @@
-# Cornet
+<p align="center"><img src="icon/Cornet-1024.png" width="160" alt="Cornet"></p>
+
+<h1 align="center">Cornet</h1>
 
 A free, open-source voice assistant for your Mac that sees your screen and acts on it. Hold a key, say what you want, and Cornet opens apps, clicks, types and reads for you. Python, PyObjC and [Strands Agents](https://strandsagents.com). macOS 13 or later, Apple Silicon.
+
+**[Download Cornet for Mac](https://github.com/fercervantesx/cornet-oss/releases/latest)**: open the disk image and drag Cornet to Applications. It is signed and notarized by Apple.
 
 There are no Cornet servers and no accounts. Cornet thinks with a model **on your Mac** (private and free, slower) or with **your ChatGPT plan** (sign in with ChatGPT, no key), or with a provider on **your own key**: Google Gemini (it has a free tier), Anthropic Claude, OpenAI, OpenRouter, or any server with an OpenAI-compatible API such as LM Studio, vLLM or Groq (faster and smarter; the provider receives your screenshots and requests). What leaves your Mac is listed in [docs/PRIVACY.md](docs/PRIVACY.md).
 
